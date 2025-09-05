@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4203a9, #90bafc);
+    color: #fff;
+    padding: 10px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 600px;
+    /*width100% means taking width of 600px which is maximum to take*/
+    margin-left: 10%;
+    /*10/100 *516 =52px;*/
+    margin-top: 10%;
+}
+
+.calculator h1 {
+    font-size: 60px;
+}
+
+.calculator h1 span {
+    color: #ffff76;
+}
+
+/*  put css so that anywhere we click on input we can get the option to choose the date,month and year*/
+.input-box {
+    margin: 40px 0;
+    padding: 35px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    /*255 full Red 255 full Green 255 Full blue and 0.3 means 30% opaque*/
+    display: flex;
+    align-items: center;
+}
+
+.input-box input {
+    flex: 1;
+    /*Tells the input to take as much space as possible in its parent .input-box container(only if.input-box uses display:flex).
+    Here, the input will stretch to fill the width, and the button will stay at the end.*/
+    margin-right: 20px;
+    padding: 14px 20px;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    border-radius: 5px;
+    position: relative;
+}
+
+.input-box button {
+    background: #ffff76;
+    border: none;
+    outline: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+}
+
+.input-box input::-webkit-calendar-picker-indicator {
+    /*This targets the calendar icon inside <input type='date'>*/
+    /*positon,top,left,right,bottom This stretches the calender icon's clikable area to cover the entire input box The calendar picker is no longer a small icon-it now covers the whole input,invisibly*/
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /*Stretch the calendar icon to fill the entire input area But it can make the icon look stretched or broken so adding widht and height:auto keep its original size*/
+    width: auto; /*These width&height:auto represents its box not the image*/
+    height: auto;
+    background-position: calc(100% - 10px);
+    /*100% refers to the far-right edge of the input box. -10px Push it 10px to the left 
+    So,calc(100%-10px) means:Place the background image 10px left from the right edge of the input*/
+    background-size: 30px auto;
+    /*Width=30px Height=auto It sets the size of the background image(calendar icon) to 30px wide*/
+    cursor: pointer;
+}
+#result{
+    font-size:20px;
+}
+#result span{
+    color:#ffff76;
+}
+@media (max-width:768px){
+    .calculator{
+        margin-left:0;
+        margin-top:20%;
+        padding: 0 20px;
+    }
+    .calculator h1{
+        font-size:40px;
+    }
+    .input-box{
+        flex-direction:column;
+        gap:20px;
+        padding: 20px;
+    }
+    .input-box input{
+        width:100%;
+        margin-right: 0;
+        font-size: 16px;
+    }
+        .input-box button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+        .input-box button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+        #result {
+        font-size: 18px;
+    }
+}

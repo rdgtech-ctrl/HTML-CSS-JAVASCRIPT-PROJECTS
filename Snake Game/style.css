@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=New+Tegomin&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.body {
+    background: url('bg.jpg');
+    min-height: 100vh;
+    background-size: 100vw 100vh;
+    /*this linse sets the background image to exactly cover the full screen(both width and height)*/
+    background-repeat: no-repeat;
+    display: flex;
+    /*.body is now a flex box and elments inside it are flex box items and all properties lagu hogi unhi par like horizontally and veritcally sab ko center karna*/
+    justify-content: center;
+    align-items: center;
+}
+
+#scoreBox {
+    position: absolute;
+    top: 9px;
+    right: 200px;
+    font-size: 39px;
+    font-weight: bold;
+    font-family: 'New Tegomin', serif;
+}
+
+#hiscoreBox {
+    position: absolute;
+    top: 59px;
+    right: 110px;
+    font-size: 39px;
+    font-weight: bold;
+    font-family: 'New Tegomin', serif;
+}
+
+#board {
+    background: linear-gradient(rgb(170, 236, 170), rgb(236, 236, 167));
+    width: 90vmin;
+    /* vmin means 1% of the smaller dimension of the viewport(either width or the height - whichever is smaller)*/
+    /*1366px → width 657px → height then 90vmin is 90%of657 that is 591px*/
+    height: 92vmin;
+    border: 2px solid black;
+    display: grid;
+    grid-template-rows: repeat(18, 1fr);
+    /*It defines how many rows your grid will have*/
+    /* creates 18 rows,each taking equal height usign 1fr(1fraction)*/
+    grid-template-columns: repeat(18, 1fr);
+    border-radius:12px;
+}
+
+.head {
+    background: linear-gradient(red, yellow);
+    border: 2px solid purple;
+    transform: scale(1.02);
+    /*This property is used to slightly increase the size of an element 1.02 means 102% of the original size It grows the element by 2% in both width and height*/
+    border-radius: 9px;
+}
+
+.snake {
+    background-color: purple;
+    border: .25vmin solid white;
+    border-radius: 12px;
+}
+
+.food {
+    background: linear-gradient(red, purple);
+    border: .25vmin solid black;
+    border-radius: 50%;
+}

@@ -1,0 +1,1 @@
+spellcheck ="false" attribute in HTML disables the browser's built-in spell checking feature for a specific input element

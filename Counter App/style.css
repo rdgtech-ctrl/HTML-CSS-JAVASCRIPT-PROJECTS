@@ -1,0 +1,36 @@
+body{
+    font-family:Arial,sans-serif;
+    background: #f4f4f4;
+    display:flex;
+    align-items: center;/*cross axis(verical)*/
+    justify-content:center;
+    margin-top: 100px;
+}
+
+.container{
+    line-height:50px;
+    text-align:center;
+    /*Used to horizontally centers the inline content lik text ,inline-block elements inside a block level element*/
+    background:white;
+    padding:100px;
+    border-radius: 12px;
+    box-shadow:  0 4px 12px rgba(0,0,0,0.1);
+    /*0 horizontal offset shifted left or right 4px vertical offset shadow moves 4px donward 12px blur radius rgba()tells the color of the shadow (black with10% opacity)*/
+}
+button{
+    padding: 10px 20px;
+    margin: 10px;
+    font-size:18px;
+    border:none;
+    border-radius: 8px;
+    cursor:pointer;
+    transition: 0.2s;
+}
+#increment {background-color: #4CAF50; color:white;}
+#decrement{background-color: #f44336;color:white;}
+#reset {background-color: #2196F3;color:white;}
+
+button:hover{
+    transform : scale(1.05);
+    /*Everything like height,width, font-size,etc is 105% of it's original size when we use scale(1.05)*/
+}

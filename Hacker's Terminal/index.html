@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hacker Sim</title>
+  <style>
+    body {
+      background-color: green;
+      color: white;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const addItem = async (item) => {
+      await randomDelay();
+      let div = document.createElement("div");
+      div.innerHTML = item; // Start without dots
+      document.body.append(div);
+      // Start blinking for this specific div
+      startBlinking(div);
+    };
+
+    const randomDelay = () => {
+      return new Promise((resolve) => {
+        let timeout = 1 + 6 * Math.random();
+        setTimeout(resolve, timeout * 1000);
+      });
+    };
+
+    const startBlinking = (div) => {
+      let dotCount = 0;
+      setInterval(() => {
+        dotCount = (dotCount + 1) % 4; // Cycle through 0, 1, 2, 3
+        div.innerHTML = div.innerHTML.split('.')[0] + '.'.repeat(dotCount); // Update dots
+      }, 500); // Update every 500ms
+    };
+
+    async function main() {
+      let text = [
+        "Initialized Hacking now reading your data",
+        "Reading your Files",
+        "Password files Detected",
+        "Sending all passwords and personal files to server",
+        "Cleaning up"
+      ];
+
+      for (const item of text) {
+        await addItem(item);
+      }
+    }
+
+    // Start everything
+    main();
+  </script>
+</body>
+</html>
